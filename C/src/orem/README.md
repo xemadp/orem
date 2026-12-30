@@ -2,11 +2,11 @@
 ## A simple parser in bison
 
 This is (for now) just a basic parser ( along with lexer) I wrote in bison
-to print out the Noam grammar rules that are reduced in each action.
+to print out the Orem grammar rules that are reduced in each action.
 
-I mainly just made this to fix any inconsistency that existed in the Noam grammar specification and to just get a gist of how it would be parsed by an LALR(1) parser generator.
+I mainly just made this to fix any inconsistency that existed in the Orem grammar specification and to just get a gist of how it would be parsed by an LALR(1) parser generator.
 
-![bloop](https://xemadp.github.io/blog/pics/noamflexII.png)
+![bloop](https://xemadp.github.io/blog/pics/oremflexII.png)
 
 
 It is noteworthy to mention that 
@@ -36,6 +36,6 @@ All that is left to do is :
 gcc -Wall -g lex.yy.c translate.tab.c -o parser -lfl 
 ```
 
-to create `parser`, which will look for `input.txt` in noam grammar, and print out reduced rules.
+to create `parser`, which will look for `input.txt` in orem grammar, and print out reduced rules.
 
 

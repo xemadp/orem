@@ -4,13 +4,13 @@
 (load "lexer.lisp")
 
 ;; Define the parser package
-(defpackage :noam-parser
-  (:use :cl :yacc :noam-lexer)
-  (:export :noam-print-reductions))
+(defpackage :orem-parser
+  (:use :cl :yacc :orem-lexer)
+  (:export :orem-print-reductions))
 
-(in-package :noam-parser)
+(in-package :orem-parser)
 
-(define-parser *noam-print-reductions* ;;(:print-states T)
+(define-parser *orem-print-reductions* ;;(:print-states T)
   (:start-symbol program)
   (:terminals (AUTOMATON_KW STATES_KW START_KW ACCEPT_KW VERIFY_KW
                INPUTSET_KW TRANSITION_KW ON_KW GOTO_KW 
@@ -191,8 +191,8 @@
 
 )
 
-(defun parse-noam-file (filename)
-  "Parse a Noam file and write reductions to reductions.txt"
+(defun parse-orem-file (filename)
+  "Parse a Orem file and write reductions to reductions.txt"
   (with-open-file (output-stream "reductions.txt" 
                                 :direction :output 
                                 :if-exists :supersede 
@@ -203,6 +203,6 @@
         (let* ((file-contents (make-string (file-length input-stream)))
                (read-chars (read-sequence file-contents input-stream)))
           (parse-with-lexer 
-           (noam-lexer (subseq file-contents 0 read-chars))
-           *noam-print-reductions*))))))
+           (orem-lexer (subseq file-contents 0 read-chars))
+           *orem-print-reductions*))))))
 

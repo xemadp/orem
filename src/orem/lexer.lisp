@@ -1,9 +1,9 @@
 (ql:quickload '(:cl-lex))
 
-(defpackage :noam-lexer
+(defpackage :orem-lexer
   (:use :cl :cl-lex)
   (:export 
-    #:noam-lexer
+    #:orem-lexer
    :AUTOMATON_KW :STATES_KW :START_KW :ACCEPT_KW :VERIFY_KW 
    :INPUTSET_KW :TRANSITION_KW :ON_KW :GOTO_KW :CANREACH_KW 
    :ACCEPTS_KW :DETERMINISTIC_KW :ISEMPTY_KW :EQUAL_KW :TERMINATES_KW 
@@ -11,10 +11,10 @@
    :IDENTIFIER :STRING))
     
 
-(in-package :noam-lexer)
+(in-package :orem-lexer)
 
-;;Noam-lexer
-(define-string-lexer noam-lexer
+;;Orem-lexer
+(define-string-lexer orem-lexer
   
   ;; Ignore \t and newlines.
   ("[\\t\\n]+" nil)  
@@ -57,7 +57,7 @@
 ;; Function to tokenize a given string
 (defun tokenize-string (input)
   "Tokenize an input stream using the defined lexer."
-  (let ((lexer (noam-lexer input)))
+  (let ((lexer (orem-lexer input)))
     (loop
        for token = (funcall lexer)
        while token
@@ -66,7 +66,7 @@
 (defun tokenize-file (filename)
   "Tokenize the contents of a file using the defined lexer."
   (let ((input (uiop:read-file-string filename))) ;; Read the entire file as a string
-    (let ((lexer (noam-lexer input)))
+    (let ((lexer (orem-lexer input)))
       (loop
         for token = (funcall lexer)
         while token

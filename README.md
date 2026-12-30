@@ -1,6 +1,6 @@
 # Orem: Automata Formal Verification Language
 
-Orem is a domain-specific language for the formal verification of automata; it is also a tribute to Orem Chomsky's foundational work in formal language theory and computational linguistics. Currently, the project works on finite automata verification, but it will extend to other kinds of automata over time.
+Orem is a domain-specific language for the formal verification of automata; Currently, the project works on finite automata verification, but it will extend to other kinds of automata over time.
 
 ## Project Overview
 
